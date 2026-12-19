@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amitié Boulangerie · Americana</title>
+<meta name="description" content="Pães, café da manhã, doces e pizza de forno na Amitié Boulangerie, Parque Nardini, Americana-SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--ink:#2A2238;--flour:#F6EFE4;--peach:#E58E68;--wall:#F1C1A6;
+--rust:#A84A24;
+--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+--fd:"Alfa Slab One",Georgia,serif;--fs:"Crimson Pro",Georgia,serif;--fl:"IBM Plex Sans Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--flour);color:var(--ink);font-family:var(--fs);font-size:20px;line-height:1.45}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.label{font-family:var(--fl);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.fr{font-style:italic;font-weight:400}
+.rule{border:0;border-top:2px solid var(--ink);position:relative;height:6px}
+.rule::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font-family:var(--fl);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--flour);padding:13px 22px;border:2px solid var(--ink);position:relative;isolation:isolate;overflow:hidden;transition:transform 160ms var(--ease-out),color 160ms ease}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--peach);transform:translateX(-102%);transition:transform 200ms var(--ease-out)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost::before{background:var(--ink)}
+a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.97);transition-duration:100ms}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+svg.sprig{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:var(--flour);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:26px;height:34px}
+.logo b{font-family:var(--fd);font-weight:400;font-size:21px;letter-spacing:.01em;line-height:1}
+.logo i{font-family:var(--fs);font-size:19px}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;position:relative;padding:14px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:3px;background:var(--peach);clip-path:inset(0 100% 0 0);transition:clip-path 200ms var(--ease-out)}
+nav a[aria-current]::after{clip-path:inset(0)}
+.logo,nav a{transition:transform 160ms var(--ease-out)}
+.logo:active,nav a:active{transform:scale(.97)}
+.bar .btn{padding:9px 16px;font-size:13px;min-height:44px}
+
+/* cartaz */
+.affiche{background:var(--wall);border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+.affiche .sprig.big{position:absolute;right:46%;bottom:-30px;width:200px;height:290px;opacity:.4;z-index:0}
+.affiche .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding-top:56px;padding-bottom:64px;position:relative;z-index:1}
+.poster{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.poster .top{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.poster h1{font-family:var(--fd);font-weight:400;font-size:clamp(58px,7.6vw,112px);line-height:1.04;text-transform:uppercase;letter-spacing:-.01em}
+.poster h1 span{display:block}
+.poster h1 .amp{color:var(--flour);-webkit-text-stroke:2px var(--ink)}
+.poster .sub{font-size:25px;max-width:30ch}
+.poster .sub em{font-style:italic}
+.poster .cta{display:flex;flex-wrap:wrap;gap:12px}
+.frame{border:2px solid var(--ink);background:var(--flour);padding:12px;position:relative}
+.frame img{width:100%;height:100%;object-fit:cover}
+.pic{height:100%;overflow:hidden}
+.pic,.stall .ph img{clip-path:inset(0)} /* valor explícito: "none" não interpola */
+.hero-photo{aspect-ratio:4/5}
+.seal{position:absolute;right:-26px;top:-26px;width:150px;height:150px;border-radius:50%;background:var(--ink);color:var(--flour);display:grid;place-items:center;text-align:center;transform:rotate(-9deg)}
+.seal b{font-family:var(--fs);font-style:italic;font-weight:400;font-size:30px;line-height:1}
+.seal small{display:block;font-family:var(--fl);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.seal::before{content:"";position:absolute;inset:7px;border:1px dashed var(--peach);border-radius:50%}
+
+/* índice das bancas */
+.index{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+.index a{padding:18px 20px;text-decoration:none;border-right:1px solid var(--ink);display:flex;gap:12px;align-items:baseline}
+.index a:last-child{border-right:0}
+.index a{transition:background-color 160ms ease}
+.index a span{transition:transform 160ms var(--ease-out)}
+.index a:active{background:var(--wall)}
+.index a:active span{transform:scale(.97)}
+.index .n{font-family:var(--fd);font-size:22px;color:var(--rust)}
+.index .t{font-size:24px;line-height:1.2}.index .t i{display:block;font-size:18px}
+
+/* bancas */
+section{padding:96px 0;scroll-margin-top:68px}
+.stall{scroll-margin-top:92px}
+h2{text-wrap:balance}p{text-wrap:pretty}
+.head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:56px}
+.head h2{font-family:var(--fd);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:1.08;text-transform:uppercase}
+.head p{max-width:40ch}
+.stalls{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 40px;align-items:start}
+.stall{border:2px solid var(--ink);background:var(--flour);display:flex;flex-direction:column}
+.awning{position:relative;z-index:1;height:44px;transform-origin:top;background:repeating-linear-gradient(90deg,var(--ink) 0 40px,var(--wall) 40px 80px);clip-path:polygon(0 0,100% 0,100% 70%,97.5% 100%,95% 70%,92.5% 100%,90% 70%,87.5% 100%,85% 70%,82.5% 100%,80% 70%,77.5% 100%,75% 70%,72.5% 100%,70% 70%,67.5% 100%,65% 70%,62.5% 100%,60% 70%,57.5% 100%,55% 70%,52.5% 100%,50% 70%,47.5% 100%,45% 70%,42.5% 100%,40% 70%,37.5% 100%,35% 70%,32.5% 100%,30% 70%,27.5% 100%,25% 70%,22.5% 100%,20% 70%,17.5% 100%,15% 70%,12.5% 100%,10% 70%,7.5% 100%,5% 70%,2.5% 100%,0 70%);margin:-2px -2px 0}
+.stall .ph{aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--ink);margin-top:-10px}
+.stall .ph img{width:100%;height:100%;object-fit:cover;transition:transform 280ms var(--ease-out)}
+.stall .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.stall .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.stall h3{font-family:var(--fd);font-weight:400;font-size:34px;line-height:1;text-transform:uppercase}
+.stall .fr{font-size:22px;color:var(--rust)}
+.stall p{flex:1}
+.stall .btn{align-self:flex-start}
+.stall:nth-child(even){margin-top:72px}
+
+/* faixa de raminhos */
+.sprigs{background:var(--ink);color:var(--flour);padding:46px 0;overflow:hidden}
+.sprigs .wrap{display:flex;align-items:center;justify-content:space-between;gap:26px}
+.sprigs svg.sprig{stroke:var(--peach);width:70px;height:96px;flex:none}
+.sprigs p{font-family:var(--fs);font-style:italic;font-size:clamp(26px,3.2vw,42px);line-height:1.15;text-align:center;max-width:24ch}
+
+/* salão */
+.salon{background:var(--wall);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mural{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:24px}
+.mural .big{grid-row:span 2}
+.mural figure{display:flex;flex-direction:column;height:100%}
+.mural figure .frame{flex:1;min-height:0}
+.mural figcaption{display:flex;justify-content:space-between;padding-top:10px}
+.mural .big img{aspect-ratio:4/5}
+.mural .small img{aspect-ratio:16/10}
+
+/* visite */
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ticket{border:2px solid var(--ink);padding:34px}
+.ticket h2{font-family:var(--fd);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:1.08;text-transform:uppercase;margin:10px 0 18px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:14px 22px;border-top:2px solid var(--ink);padding-top:22px;margin-bottom:26px}
+.ticket dt{font-family:var(--fl);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding-top:5px}
+.ticket .cta{display:flex;gap:12px;flex-wrap:wrap}
+.score{font-family:var(--fd);font-size:clamp(88px,10vw,136px);line-height:1;color:var(--rust);margin-top:10px}
+
+@media (max-width:1300px){.seal{right:-14px}}
+/* pedido e dúvidas */
+.pedido .grid,.duvidas .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.pedido h2,.duvidas h2{font-family:var(--fd);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:1.08;text-transform:uppercase}
+.pedido ol{list-style:none;margin-top:32px}
+.pedido li{display:flex;gap:18px;align-items:baseline;border-top:1px solid var(--ink);padding:14px 0;max-width:30em}
+.pedido li b{font-family:var(--fd);font-weight:400;font-size:26px;color:var(--rust)}
+.comanda{border:2px solid var(--ink);background:var(--wall);padding:32px;display:grid;gap:14px}
+fieldset{border:0;min-width:0}
+.itens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 8px}
+.itens label{display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--ink);background:var(--flour);padding:8px 10px;line-height:1.15}
+.itens label:has(:checked){background:var(--ink);color:var(--flour)}
+.itens label:has(:focus-visible){outline:3px solid var(--rust);outline-offset:3px}
+.comanda input[type=text]{border:2px solid var(--ink);border-radius:0;background:var(--flour);color:var(--ink);font-family:var(--fs);padding:8px 14px}
+.comanda input::placeholder{color:var(--ink);opacity:.7}
+.msg{border-top:2px dashed var(--ink);border-bottom:2px dashed var(--ink);padding:14px 0;font-style:italic;min-height:5.6em}
+.duvidas details{border-bottom:2px solid var(--ink)}
+.duvidas details:first-child{border-top:2px solid var(--ink)}
+.duvidas summary{font-size:24px;padding:14px 0;line-height:1.2}
+.duvidas details p{padding:0 40px 20px 0}
+.visit{border-top:2px solid var(--ink)}
+.tel{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+
+footer{border-top:2px solid var(--ink);padding:28px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ nav{display:none}
+ .affiche .grid,.head,.visit .grid,.pedido .grid,.duvidas .grid{grid-template-columns:minmax(0,1fr)}
+ .affiche .grid{padding-top:36px;padding-bottom:48px;gap:36px}
+ .affiche .sprig.big{display:none}
+ .seal{right:-8px;top:-20px;width:118px;height:118px}
+ .seal b{font-size:24px}
+ .index{grid-template-columns:repeat(2,1fr)}
+ .index a:nth-child(2){border-right:0}
+ .index a:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+ .stalls{grid-template-columns:1fr}
+ .stall:nth-child(even){margin-top:0}
+ .mural{grid-template-columns:1fr}
+ .mural .big{grid-row:auto}
+ section{padding:64px 0}
+}
+@media (max-width:480px){
+ body{font-size:18px}
+ .wrap{padding:0 18px}
+ .logo b{font-size:17px}
+ .logo i{display:none}
+ .bar .btn{padding:8px 12px;font-size:12px;letter-spacing:.08em}
+ .poster h1{font-size:52px}
+ .poster .sub{font-size:21px}
+ .poster .top{flex-direction:column;gap:4px}
+ .index .t{font-size:19px}
+ .index a{padding:14px}
+ .stall h3{font-size:27px}
+ .stall .row{flex-direction:column;gap:2px}
+ .ticket,.comanda{padding:22px 18px}
+ .pedido .grid,.duvidas .grid{gap:32px}
+ .duvidas summary{font-size:21px}
+ .ticket dl{grid-template-columns:1fr;gap:4px}
+ .ticket dd{margin-bottom:10px}
+ .sprigs svg.sprig:last-child{display:none}
+}
+
+/* ---------- movimento ---------- */
+/* mouse de verdade: no toque o hover dispara em falso */
+@media (hover:hover) and (pointer:fine){
+ .btn:hover{color:var(--ink)}
+ .btn.ghost:hover{color:var(--flour)}
+ .btn:hover::before{transform:none}
+ nav a:hover::after{clip-path:inset(0)}
+ .index a:hover{background:var(--wall)}
+ .index a:hover .t{transform:translateX(5px)}
+ .stall:hover .ph img{transform:scale(1.03)}
+}
+/* abertura: uma vez, ao carregar. Só CSS; sem animação a página fica pronta do mesmo jeito */
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes abre{from{clip-path:inset(0 0 100% 0)}}
+@keyframes assenta{from{transform:scale(1.1)}}
+@keyframes carimba{from{opacity:0;transform:rotate(-20deg) scale(1.25)}}
+@keyframes desenha{from{stroke-dashoffset:1.04}}
+@keyframes some{from{opacity:0}}
+.sprig.big,.sprigs svg.sprig{stroke-dasharray:1.02 1.1;stroke-dashoffset:0}
+.poster h1>span{animation:sobe 700ms var(--ease-out) backwards}
+.poster h1>span:nth-child(2){animation-delay:70ms}
+.poster h1>span:nth-child(3){animation-delay:130ms}
+.poster h1>span:nth-child(4){animation-delay:180ms}
+.poster .sub{animation:sobe 600ms var(--ease-out) 250ms backwards}
+.poster .cta{animation:sobe 600ms var(--ease-out) 310ms backwards}
+.sprig.big{animation:desenha 1500ms var(--ease-in-out) 300ms backwards}
+@media (min-width:901px){
+ .hero-photo .pic{animation:abre 750ms var(--ease-in-out) backwards}
+ .hero-photo img{animation:assenta 1100ms var(--ease-out) 200ms backwards}
+ .seal{animation:carimba 320ms var(--ease-out) 700ms backwards}
+}
+/* ao rolar: "wait" = antes, "in" = chegando; o estado normal é o final */
+.stall.wait .awning{transform:scaleY(.2)}
+.stall.in .awning{transition:transform 500ms var(--ease-out)}
+.wait .ph img,.wait .pic{clip-path:inset(0 0 100% 0)}
+.stall.in .ph img{transition:clip-path 700ms var(--ease-in-out) 120ms}
+.in .pic{transition:clip-path 800ms var(--ease-in-out)}
+.wait .pic img{transform:scale(1.1)}
+.in .pic img{transition:transform 1100ms var(--ease-out) 150ms}
+.hero-photo.wait .pic{clip-path:inset(0 0 72% 0)}
+.wait .seal{opacity:0;transform:rotate(-20deg) scale(1.25)}
+.in .seal{transition:opacity 320ms var(--ease-out) 550ms,transform 320ms var(--ease-out) 550ms}
+.sprigs.wait svg.sprig{stroke-dashoffset:1.04}
+.sprigs.in svg.sprig{transition:stroke-dashoffset 1300ms var(--ease-in-out)}
+.sprigs.in svg.sprig:last-child{transition-delay:80ms}
+/* celular: o botão do topo só entra quando o da abertura sai da tela */
+@media (max-width:900px){
+ .bar .btn{transition:transform 220ms var(--ease-out),opacity 220ms var(--ease-out),visibility 0s}
+ .bar .btn.off{opacity:0;visibility:hidden;transform:translateY(-8px);transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out),visibility 0s 140ms}
+ .bar .btn:not(.off):active{transform:scale(.97);transition-duration:160ms}
+}
+/* menos movimento: fica só o esmaecer */
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .poster h1>span,.poster .sub,.poster .cta,.sprig.big,.hero-photo .pic,.seal{animation-name:some;animation-duration:200ms;animation-delay:0s}
+ .hero-photo img{animation:none}
+ .btn:active,.logo:active,nav a:active,.index a:active span,.index a:hover .t,.stall:hover .ph img,.bar .btn.off,.bar .btn:not(.off):active{transform:none}
+ .btn::before{transform:none;opacity:0;transition:opacity 160ms ease}
+ @media (hover:hover) and (pointer:fine){.btn:hover::before{opacity:1}}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sprig" viewBox="0 0 70 100">
+  <path pathLength="1" d="M35 98 C34 70 36 40 35 4"/>
+  <path pathLength="1" d="M35 80 C24 78 14 70 10 60 C20 60 31 68 35 80Z"/>
+  <path pathLength="1" d="M35 66 C46 64 56 56 60 46 C50 46 39 54 35 66Z"/>
+  <path pathLength="1" d="M35 50 C25 48 17 40 14 31 C23 32 32 40 35 50Z"/>
+  <path pathLength="1" d="M35 36 C44 34 51 27 53 19 C45 20 37 27 35 36Z"/>
+  <path pathLength="1" d="M35 20 C29 18 25 12 25 6 C31 8 34 13 35 20Z"/>
+ </symbol>
+ <symbol id="wheat" viewBox="0 0 26 34">
+  <path d="M13 33 V8"/><path d="M13 26 C8 25 6 21 6 17 C10 18 13 21 13 26Z"/><path d="M13 26 C18 25 20 21 20 17 C16 18 13 21 13 26Z"/>
+  <path d="M13 18 C8 17 6 13 6 9 C10 10 13 13 13 18Z"/><path d="M13 18 C18 17 20 13 20 9 C16 10 13 13 13 18Z"/><path d="M13 10 C11 8 11 4 13 1 C15 4 15 8 13 10Z"/>
+ </symbol>
+</svg>
+
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#topo"><svg class="sprig" style="stroke:var(--peach);stroke-width:1.8"><use href="#wheat"/></svg><b>Amitié</b><i>Boulangerie</i></a>
+  <nav class="label"><a href="#bancas">As bancas</a><a href="#pedido">Montar pedido</a><a href="#salao">O salão</a><a href="#visite">Visite</a></nav>
+  <a class="btn" id="pedir-topo" data-botao-topo href="https://wa.me/5519993692000?text=Oi%2C%20Amiti%C3%A9!%20Vim%20pelo%20site%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+ </div>
+</header>
+
+<main id="topo">
+ <div class="affiche">
+  <svg class="sprig big" viewBox="0 0 70 100" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="wrap grid">
+   <div class="poster">
+    <div class="top label"><span>Americana · SP</span><span>Parque Nardini</span></div>
+    <h1><span>Pão,</span><span>café</span><span><span class="amp">&amp;</span></span><span>doces</span></h1>
+    <p class="sub">Uma boulangerie de bairro, com pão no balcão e a vitrine cheia de doces. <em lang="fr">Bienvenue</em>, pode entrar.</p>
+    <div class="cta" data-cta-topo>
+     <a class="btn" href="https://wa.me/5519993692000?text=Oi%2C%20Amiti%C3%A9!%20Vim%20pelo%20site%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+     <a class="btn ghost" href="#bancas">Ver as bancas</a>
+    </div>
+   </div>
+   <div class="frame hero-photo">
+    <div class="pic"><img src="img/hero.jpg" alt="Pães de casca crocante e baguetes sobre o balcão de madeira" fetchpriority="high"></div>
+    <div class="seal"><div><b>Bienvenue</b><small>Americana</small></div></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="index wrap" style="padding:0;max-width:none">
+  <a href="#b1"><span class="n">01</span><span class="t">Pães<i lang="fr">Le Pain</i></span></a>
+  <a href="#b2"><span class="n">02</span><span class="t">Café da manhã<i lang="fr">Le Petit-Déj</i></span></a>
+  <a href="#b3"><span class="n">03</span><span class="t">Doces<i lang="fr">La Pâtisserie</i></span></a>
+  <a href="#b4"><span class="n">04</span><span class="t">Pizza de forno<i lang="fr">Le Four</i></span></a>
+ </div>
+
+ <section id="bancas">
+  <div class="wrap">
+   <div class="head">
+    <h2>Quatro bancas, uma casa só</h2>
+    <p>Cada banca tem a sua especialidade. Escolha uma e peça direto pelo WhatsApp: os valores e o que tem no dia a gente passa na conversa.</p>
+   </div>
+   <div class="stalls">
+    <article class="stall" data-entra="banca" id="b1">
+     <div class="awning"></div>
+     <div class="ph"><img src="img/baguete.jpg" alt="Baguetes e pão redondo num saco de papel" loading="lazy"></div>
+     <div class="body">
+      <div class="row"><h3>Pães</h3><span class="fr" lang="fr">Le Pain</span></div>
+      <p>Baguetes e pães de casca crocante, direto do balcão.</p>
+      <a class="btn" href="https://wa.me/5519993692000?text=Oi%2C%20Amiti%C3%A9!%20Vim%20pelo%20site%20e%20queria%20encomendar%20p%C3%A3es." target="_blank" rel="noopener">Pedir pães</a>
+     </div>
+    </article>
+    <article class="stall" data-entra="banca" id="b2">
+     <div class="awning"></div>
+     <div class="ph"><img src="img/cafe.jpg" alt="Pão tostado, ovos mexidos e cappuccino na mesa de madeira" loading="lazy"></div>
+     <div class="body">
+      <div class="row"><h3>Café da manhã</h3><span class="fr" lang="fr">Le Petit-Déj</span></div>
+      <p>Pão tostado, ovos mexidos e cappuccino, com mesa para sentar.</p>
+      <a class="btn" href="https://wa.me/5519993692000?text=Oi%2C%20Amiti%C3%A9!%20Vim%20pelo%20site%20e%20queria%20saber%20do%20caf%C3%A9%20da%20manh%C3%A3." target="_blank" rel="noopener">Perguntar do café</a>
+     </div>
+    </article>
+    <article class="stall" data-entra="banca" id="b3">
+     <div class="awning"></div>
+     <div class="ph"><img src="img/tortinhas.jpg" alt="Tortinhas de frutas vermelhas no prato de bolo" loading="lazy"></div>
+     <div class="body">
+      <div class="row"><h3>Doces</h3><span class="fr" lang="fr">La Pâtisserie</span></div>
+      <p>Tortinhas de frutas vermelhas, mousses e bolos que lotam a vitrine.</p>
+      <a class="btn" href="https://wa.me/5519993692000?text=Oi%2C%20Amiti%C3%A9!%20Vim%20pelo%20site%20e%20queria%20encomendar%20doces." target="_blank" rel="noopener">Pedir doces</a>
+     </div>
+    </article>
+    <article class="stall" data-entra="banca" id="b4">
+     <div class="awning"></div>
+     <div class="ph"><img src="img/pizza.jpg" alt="Pizza de massa fina saindo do forno na pá" loading="lazy"></div>
+     <div class="body">
+      <div class="row"><h3>Pizza de forno</h3><span class="fr" lang="fr">Le Four</span></div>
+      <p>Massa fina, borda estufada e a pá direto do forno para a mesa.</p>
+      <a class="btn" href="https://wa.me/5519993692000?text=Oi%2C%20Amiti%C3%A9!%20Vim%20pelo%20site%20e%20queria%20pedir%20pizza." target="_blank" rel="noopener">Pedir pizza</a>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <div class="sprigs" data-entra="raminho">
+  <div class="wrap">
+   <svg class="sprig" viewBox="0 0 70 100" aria-hidden="true"><use href="#sprig"/></svg>
+   <p data-palavras>Amitié quer dizer amizade. Aqui, quem entra vira freguês da casa.</p>
+   <svg class="sprig" viewBox="0 0 70 100" aria-hidden="true" style="transform:scaleX(-1)"><use href="#sprig"/></svg>
+  </div>
+ </div>
+
+ <section class="pedido" id="pedido">
+  <div class="wrap grid">
+   <div>
+    <h2>Monte o seu pedido</h2>
+    <ol>
+     <li><b>1</b><span>Marque o que você quer. Pode ser mais de um.</span></li>
+     <li><b>2</b><span>A mensagem se escreve sozinha.</span></li>
+     <li><b>3</b><span>Envie. A gente responde com o que tem no dia e o valor.</span></li>
+    </ol>
+   </div>
+   <form class="comanda" data-entra="sobe" data-pedido="5519993692000" data-oi="Oi, Amitié! Vim pelo site e quero" data-verbo="pedir" data-vazio="fazer um pedido" data-fim="O que tem hoje e qual o valor?">
+    <fieldset><legend class="label">O que vai hoje?</legend>
+     <div class="itens">
+      <label><input type="checkbox" value="pães" checked>Pães</label>
+      <label><input type="checkbox" value="café da manhã">Café da manhã</label>
+      <label><input type="checkbox" value="doces">Doces</label>
+      <label><input type="checkbox" value="pizza">Pizza</label>
+     </div></fieldset>
+    <label class="label" for="det">Algum detalhe? (opcional)</label>
+    <input id="det" type="text" maxlength="160" placeholder="Para quantas pessoas, para quando" autocomplete="off">
+    <p class="label">Sua mensagem</p>
+    <p class="msg" data-msg aria-live="polite">Oi, Amitié! Vim pelo site e quero fazer um pedido.</p>
+    <a class="btn" data-envia href="https://wa.me/5519993692000" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+   </form>
+  </div>
+ </section>
+
+ <section class="salon" id="salao">
+  <div class="wrap">
+   <div class="head">
+    <h2>O salão<br><span class="fr" style="font-family:var(--fs);text-transform:none">de parede pêssego</span></h2>
+    <p>Balcão de pães de um lado, vitrine de doces do outro e mesas para sentar sem pressa. Vem tomar um café com a gente.</p>
+   </div>
+   <div class="mural">
+    <figure class="big" data-entra="foto"><div class="frame"><div class="pic"><img src="img/vitrine.jpg" alt="Vitrine de doces da Amitié" loading="lazy"></div></div><figcaption class="label"><span>A vitrine</span><span>01</span></figcaption></figure>
+    <figure class="small" data-entra="foto"><div class="frame"><div class="pic"><img src="img/salao.jpg" alt="Salão com balcão de pães e mesas" loading="lazy"></div></div><figcaption class="label"><span>O balcão de pães</span><span>02</span></figcaption></figure>
+    <figure class="small" data-entra="foto"><div class="frame"><div class="pic"><img src="img/fachada.jpg" alt="Fachada da Amitié Boulangerie" loading="lazy"></div></div><figcaption class="label"><span>A fachada na São Salvador</span><span>03</span></figcaption></figure>
+   </div>
+  </div>
+ </section>
+
+ <section class="duvidas" id="duvidas">
+  <div class="wrap grid">
+   <h2>Antes de você chamar</h2>
+   <div>
+    <details open><summary>Como eu faço um pedido?</summary><p>Monte o pedido aqui no site ou toque em qualquer botão. O WhatsApp abre com a mensagem pronta e você só envia.</p></details>
+    <details><summary>Quanto custa?</summary><p>Os valores a gente passa na conversa, junto com o que tem no dia.</p></details>
+    <details><summary>Vocês entregam?</summary><p>Pergunte no WhatsApp: a gente responde para o seu endereço.</p></details>
+    <details><summary>Qual é o horário?</summary><p>Confirme no WhatsApp antes de sair de casa.</p></details>
+    <details><summary>Dá para comer aí?</summary><p>Dá. O salão tem mesas, do lado do balcão de pães e da vitrine de doces.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <section class="visit" id="visite">
+  <div class="wrap grid">
+   <div class="ticket">
+    <span class="label">Passe aqui</span>
+    <h2>Rua São Salvador, 965</h2>
+    <dl>
+     <dt>Bairro</dt><dd>Parque Residencial Nardini, Americana-SP</dd>
+     <dt>WhatsApp</dt><dd><a class="tel" href="https://wa.me/5519993692000">(19) 99369-2000</a></dd>
+    </dl>
+    <div class="cta">
+     <a class="btn" href="https://wa.me/5519993692000?text=Oi%2C%20Amiti%C3%A9!%20Vim%20pelo%20site%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Amiti%C3%A9+Boulangerie+Americana+SP" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+   </div>
+   <div>
+    <span class="label">No Google Maps</span>
+    <p class="score">4,4</p>
+    <p style="font-size:26px;max-width:22ch;margin-top:8px">de nota em mais de <em>mil avaliações</em> de quem já passou por aqui.</p>
+    <hr class="rule" style="margin:28px 0">
+    <p class="fr" style="font-size:24px">Merci, et à bientôt.</p>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap label"><span>Amitié Boulangerie · Americana-SP</span><span>Pedidos pelo WhatsApp (19) 99369-2000</span></div>
+</footer>
+<script src="kit.js" defer></script>
+</body>
+</html>
